@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXORA - Gelang Kesehatan Cerdas untuk Lansia</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="logo">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <span>NEXORA</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#persiapan">Persiapan</a></li>
+            <li><a href="#penggunaan">Penggunaan</a></li>
+            <li><a href="#darurat">Darurat</a></li>
+            <li><a href="#maintenance">Maintenance</a></li>
+          </ul>
+        </nav>
+        <div class="connection-status" id="connectionStatus">
+          <i class="fa-solid fa-wifi"></i>
+          <span>Offline</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>NEXORA</h1>
+          <h2>Gelang Kesehatan Cerdas untuk Lansia</h2>
+          <p>
+            Solusi perlindungan otomatis untuk orang tercinta dengan fitur
+            deteksi jatuh dan panggilan darurat via WhatsApp
+          </p>
+          <a href="#persiapan" class="btn-primary">Mulai Sekarang</a>
+        </div>
+        <div class="hero-image">
+          <div class="watch-mockup" id="watchMockup">
+            <div class="watch-screen" id="watchScreen">
+              <div class="watch-content">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span class="pulse-text" id="pulseText">--</span>
+                <span class="bpm">BPM</span>
+              </div>
+            </div>
+            <div class="sos-button" id="sosButton">
+              <span>SOS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tahap 1: Persiapan -->
+    <section id="persiapan" class="section tahap">
+      <div class="container">
+        <div class="section-header">
+          <div class="step-number">01</div>
+          <h2>Tahap Persiapan</h2>
+          <p class="subtitle">Dilakukan oleh Keluarga</p>
+        </div>
+        <div class="cards">
+          <div class="card interactive-card" data-step="1">
+            <div class="icon">
+              <i class="fa-solid fa-wifi"></i>
+            </div>
+            <h3>Koneksi Jaringan</h3>
+            <p>
+              Keluarga menghubungkan perangkat NEXORA ke jaringan Wi-Fi rumah
+              atau tethering melalui portal konfigurasi yang tersedia.
+            </p>
+            <div class="card-action">
+              <button class="btn-action" onclick="connectNetwork()">
+                <i class="fa-solid fa-plug"></i> Hubungkan
+              </button>
+            </div>
+            <div class="status-message" id="networkStatus"></div>
+          </div>
+          <div class="card interactive-card" data-step="2">
+            <div class="icon">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h3>Registrasi Nomor</h3>
+            <p>
+              Daftarkan nomor WhatsApp anggota keluarga yang akan menerima
+              notifikasi darurat melalui platform digital yang sudah disediakan.
+            </p>
+            <div class="card-action">
+              <div class="input-group">
+                <input
+                  type="tel"
+                  id="whatsappNumber"
+                  placeholder="Contoh: 081234567890"
+                />
+                <button class="btn-action" onclick="registerWhatsApp()">
+                  <i class="fa-solid fa-check"></i> Daftar
+                </button>
+              </div>
+            </div>
+            <div class="status-message" id="whatsappStatus"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tahap 2: Penggunaan Harian -->
+    <section id="penggunaan" class="section tahap alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="step-number">02</div>
+          <h2>Tahap Penggunaan Harian</h2>
+          <p class="subtitle">Dilakukan oleh Lansia</p>
+        </div>
+        <div class="cards">
+          <div class="card interactive-card" data-step="3">
+            <div class="icon">
+              <i class="fa-solid fa-hand-sparkles"></i>
+            </div>
+            <h3>Pemakaian Mandiri</h3>
+            <p>
+              Lansia mengenakan gelang NEXORA seperti menggunakan jam tangan
+              atau aksesori kriya biasa di pergelangan tangan.
+            </p>
+            <div class="card-action">
+              <div class="wear-simulator">
+                <button class="btn-wear" id="wearButton" onclick="toggleWear()">
+                  <i class="fa-solid fa-hand"></i>
+                  <span id="wearText">Pasang Gelang</span>
+                </button>
+              </div>
+            </div>
+            <div class="status-message" id="wearStatus"></div>
+          </div>
+          <div class="card interactive-card" data-step="4">
+            <div class="icon">
+              <i class="fa-solid fa-feather"></i>
+            </div>
+            <h3>Kenyamanan Material</h3>
+            <p>
+              Pastikan strap eco-leather terpasang dengan pas agar sensor tetap
+              bersentuhan dengan kulit namun tetap nyaman untuk aktivitas
+              sehari-hari.
+            </p>
+            <div class="card-action">
+              <div class="comfort-meter">
+                <label>Kenyamanan:</label>
+                <div class="meter">
+                  <div
+                    class="meter-fill"
+                    id="comfortLevel"
+                    style="width: 0%"
+                  ></div>
+                </div>
+                <span id="comfortText">Belum Terpasang</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tahap 3: Aktivasi Darurat -->
+    <section id="darurat" class="section tahap">
+      <div class="container">
+        <div class="section-header">
+          <div class="step-number">03</div>
+          <h2>Tahap Aktivasi Darurat</h2>
+          <p class="subtitle">Perlindungan Saat Membutuhkan</p>
+        </div>
+        <div class="cards">
+          <div class="card emergency interactive-card" data-step="5">
+            <div class="icon">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <h3>Panggilan Bantuan</h3>
+            <p>
+              Jika lansia merasa tidak sehat atau butuh pertolongan, mereka
+              cukup menekan satu tombol fisik SOS yang ada pada sisi gelang.
+            </p>
+            <div class="card-action">
+              <button
+                class="btn-sos"
+                id="manualSosBtn"
+                onclick="triggerSOS('manual')"
+              >
+                <i class="fa-solid fa-bell"></i> Tekan SOS
+              </button>
+            </div>
+            <div class="status-message" id="sosStatus"></div>
+          </div>
+          <div class="card emergency interactive-card" data-step="6">
+            <div class="icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>Deteksi Otomatis</h3>
+            <p>
+              Jika terjadi kecelakaan seperti jatuh, sensor akan mendeteksi
+              guncangan secara otomatis dan langsung mengirimkan lokasi GPS
+              serta pesan darurat ke WhatsApp keluarga.
+            </p>
+            <div class="card-action">
+              <button class="btn-test-fall" onclick="simulateFall()">
+                <i class="fa-solid fa-person-falling"></i> Simulasi Jatuh
+              </button>
+            </div>
+            <div class="status-message" id="fallStatus"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tahap 4: Maintenance -->
+    <section id="maintenance" class="section tahap alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="step-number">04</div>
+          <h2>Tahap Perawatan Daya</h2>
+          <p class="subtitle">Maintenance</p>
+        </div>
+        <div class="cards">
+          <div class="card interactive-card" data-step="7">
+            <div class="icon">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3>Kemandirian Energi</h3>
+            <p>
+              Lansia tidak perlu repot melakukan pengisian daya kabel (charging)
+              secara rutin.
+            </p>
+            <div class="card-action">
+              <div class="battery-display">
+                <i class="fa-solid fa-battery-full"></i>
+                <div class="battery-level">
+                  <div
+                    class="battery-fill"
+                    id="batteryLevel"
+                    style="width: 75%"
+                  ></div>
+                </div>
+                <span id="batteryText">75%</span>
+              </div>
+            </div>
+          </div>
+          <div class="card interactive-card" data-step="8">
+            <div class="icon">
+              <i class="fa-solid fa-arrows-spin"></i>
+            </div>
+            <h3>Aktivitas Kinetik</h3>
+            <p>
+              Cukup dengan bergerak atau melakukan aktivitas tangan sehari-hari,
+              rotor internal akan berputar dan mengisi daya perangkat secara
+              otomatis melalui mekanisme Self-Powering.
+            </p>
+            <div class="card-action">
+              <div class="kinetic-simulator">
+                <button class="btn-kinetic" onclick="generateKineticEnergy()">
+                  <i class="fa-solid fa-hand-sparkles"></i> Gerakan Tangan
+                </button>
+                <div class="energy-bar">
+                  <div
+                    class="energy-fill"
+                    id="energyLevel"
+                    style="width: 0%"
+                  ></div>
+                </div>
+                <span id="kineticStatus"
+                  >Gerakkan tangan untuk mengisi daya...</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-time Monitor -->
+    <section class="monitor-section" id="monitor">
+      <div class="container">
+        <h2><i class="fa-solid fa-chart-line"></i> Monitor Real-Time</h2>
+        <div class="monitor-grid">
+          <div class="monitor-card">
+            <div class="monitor-icon">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="monitor-data">
+              <span class="data-label">Detak Jantung</span>
+              <span class="data-value" id="heartRate">--</span>
+              <span class="data-unit">BPM</span>
+            </div>
+          </div>
+          <div class="monitor-card">
+            <div class="monitor-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="monitor-data">
+              <span class="data-label">Lokasi</span>
+              <span class="data-value" id="gpsLocation">--</span>
+              <span class="data-unit">Koordinat</span>
+            </div>
+          </div>
+          <div class="monitor-card">
+            <div class="monitor-icon">
+              <i class="fa-solid fa-battery-half"></i>
+            </div>
+            <div class="monitor-data">
+              <span class="data-label">Baterai</span>
+              <span class="data-value" id="batteryMonitor">75%</span>
+              <span class="data-unit">Tersisa</span>
+            </div>
+          </div>
+          <div class="monitor-card">
+            <div class="monitor-icon">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div class="monitor-data">
+              <span class="data-label">Waktu Pakai</span>
+              <span class="data-value" id="usageTime">00:00:00</span>
+              <span class="data-unit">Jam</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alert Notification -->
+    <div class="alert-overlay" id="alertOverlay">
+      <div class="alert-box" id="alertBox">
+        <div class="alert-icon" id="alertIcon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="alertTitle">Peringatan!</h3>
+        <p id="alertMessage">Pesan alert akan muncul di sini...</p>
+        <button class="btn-alert" onclick="closeAlert()">Tutup</button>
+      </div>
+    </div>
+
+    <!-- WhatsApp Message Preview -->
+    <div class="whatsapp-preview" id="whatsappPreview">
+      <div class="wp-header">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Pesan Darurat NEXORA</span>
+        <button onclick="closeWhatsAppPreview()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="wp-body" id="wpMessage">
+        <!-- Message will be inserted here -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>NEXORA</span>
+          </div>
+          <p>Gelang Kesehatan Cerdas untuk Lansia</p>
+          <p class="copyright">© 2024 NEXORA. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
